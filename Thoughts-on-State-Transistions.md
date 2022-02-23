@@ -1,7 +1,19 @@
-```
-public class CharacterSelectScreen : IStateLogic<CharacterSelectTransitionState>, IStateLogic<CharacterSelectScreenState>
+``` 
+public class LogoScreenLogic : IStateLogic<GameStartedState>, IStateLogic<LogoScreenState>
 {
-   public IState Update(CharacterSelectTransitionState state) => new CharacterSelectScreenState(gameType: state.GameType);
+   public IState Update(GameStartedState state) => return new LogoScreenState();
+
+   public IState Update(LogoScreenState state) 
+   {
+      
+   }
+}
+```
+
+```
+public class CharacterSelectScreen : IStateLogic<CharacterSelectStartState>, IStateLogic<CharacterSelectScreenState>
+{
+   public IState Update(CharacterSelectStartState state) => new CharacterSelectScreenState(gameType: state.GameType);
 
    public IState Update(CharacterSelectScreenState state) 
    {
