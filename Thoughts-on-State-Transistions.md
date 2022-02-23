@@ -5,7 +5,21 @@ public class LogoScreenLogic : IStateLogic<GameStartedState>, IStateLogic<LogoSc
 
    public IState Update(LogoScreenState state) 
    {
-      
+      switch (_state.StateIndex)
+      {
+          case 0:
+              initFadeInState();
+              break;
+          case 1:
+              fadeInState();
+              break;
+          case 2:
+              holdState();
+              break;
+          case 3:
+              fadeOutState();
+              break;
+      }
    }
 }
 ```
