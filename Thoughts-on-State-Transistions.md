@@ -1,5 +1,3 @@
-``` 
-
 ```
 public class CharacterSelectScreen : IStateLogic<CharacterSelectTransitionState>, IStateLogic<CharacterSelectScreenState>
 {
