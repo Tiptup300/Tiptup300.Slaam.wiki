@@ -1,0 +1,1 @@
+The problem with GameComponents is that they require the Game to be set in the constructor.
