@@ -24,4 +24,10 @@ public class MonoGame : Game
    public override void Draw(TimeSpan timeSpan) => _game.Draw(timeSpan);
    public override void Close() => _game.Close();
 }
+
+public class ZzzMonoApp 
+{
+   public ZzzMonoApp(
+      MonoGame game,
+}
 ```
