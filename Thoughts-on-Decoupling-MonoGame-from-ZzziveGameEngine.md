@@ -1,4 +1,4 @@
-## MonoGame.cs
+### MonoGame.cs
 ```
 public class MonoGame : Game
 {
@@ -18,7 +18,7 @@ public class MonoGame : Game
 }
 ```
 
-## IZzzMonoGame.cs
+### IZzzMonoGame.cs
 ```
 public interface IZzzMonoGame 
 {
@@ -31,7 +31,7 @@ public interface IZzzMonoGame
 }
 ```
 
-## MonoGameComponent.cs
+### MonoGameComponent.cs
 ```
 public class MonoComponent : DrawableGameComponent
 {
@@ -55,7 +55,7 @@ public class MonoComponent : DrawableGameComponent
 } 
 ```
 
-## IZzzMonoGameComponent.cs
+### IZzzMonoGameComponent.cs
 ```
 public interface IZzzMonoGameComponent 
 {
@@ -67,11 +67,39 @@ public interface IZzzMonoGameComponent
 }
 ```
 
-
+### ZzzMonoApp
 ```
 public class ZzzMonoApp 
 {
+   private readonly MonoGame _game;
+   private readonly IEnumerable<MonoComponent> _components;
    public ZzzMonoApp(
       MonoGame game,
+      IEnumerable<MonoComponent> components)
+   {
+      _game = game;
+      _components = components;
+   }
+
+   public void Run()
+   {
+      addComponentsToGame();
+      _game.Run();
+   }
+   
+   private void addComponentsToGame()
+   {
+      foreach (var component in components) 
+      {
+         _game.Components.Add(component);
+      }
+   }
 }
 ```
+
+### IZzzApp.cs
+``` 
+public interface IZzzApp
+{
+   void Run();
+}
